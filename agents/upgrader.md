@@ -103,6 +103,12 @@ also reports:
   or edits code comments. Comments written before the standard stay as they are; end the
   check with the line `existing comments: not swept — a refactor-pass over <area> is the lane`,
   so the human knows the stock is unchanged and where the cleanup goes.
+  **Already-green coverage (contract since v0.27) is likewise a drift check in every project,
+  never an offer.** `docs/guardrails.md` (§1, the *Already green* rule) and both implementer agent
+  files (the break-the-code procedure and the `red: already green` report form) must carry it.
+  Report each as covered or patched, with the additive patch from the current templates; in
+  `implementer.md` it also replaces the older "stop and say so rather than proceed" clause, which
+  contradicts it. The project's `model:` and `skills:` lines stay untouched.
 
 **Mode 2 — Execute.** You receive the approved plan (which pieces, with which decided values).
 Instantiate exactly those: copy the template, fill placeholders, write backfilled rows. When the

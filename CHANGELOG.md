@@ -8,6 +8,31 @@ level changes also get a record under `docs/decisions/`.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer,
 pre-1.0 (minor bumps may change the contract; the upgrader carries projects across).
 
+## [0.27.0] — 2026-12-12 · [#14](https://github.com/rob-rivera/agile-lifecycle/pull/14)
+
+Planning reads; it never runs. A planner on a running project had started building scratch
+implementations to check its pinned Reds, then deleting them: the Green was paid for twice, and
+the tests were pinned after seeing one solution. The skill banned pre-writing Green only "in
+prose", and the planner was following an earlier plan that had done the same.
+
+### Added
+- **Already-green procedure**, codifying what implementers were observed to do. A pinned test that
+  passes before any change is proven by a deliberate break in the production code: the implementer
+  breaks, captures the failure, restores by hand, and reports `red: already green`; the
+  orchestrator repeats it. A test no break can fail is `mis-specified`. Carried by
+  `implement-story`, `change-request`, both implementer templates, and the guardrails template.
+- Upgrader: an **already-green coverage** drift check in every project.
+
+### Changed
+- **`plan-cycles` is read-only**: no test runs, draft tests, trial code, or scratch copies. A
+  suspected bug or doubtful Red becomes a note on its cycle; a question that blocks the plan goes
+  to `spike`. Earlier plans are not authority for procedure. The ban on pre-writing Green now
+  covers code as well as prose.
+- `implementer` no longer stops on an already-green test, which is what its old wording required.
+
+### Not included
+- **No hook.** Telling a planning probe from ordinary Bash is guesswork. Reconsider if it recurs.
+
 ## [0.26.0] — 2026-09-26 · [#12](https://github.com/rob-rivera/agile-lifecycle/pull/12)
 
 Prototypes inside a contract. A project fresh out of `bootstrap-project` had no lane for a

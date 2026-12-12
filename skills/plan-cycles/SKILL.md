@@ -26,9 +26,20 @@ it implicates — never the whole spec.
 
 ## Core rules
 
+- **Planning reads; it never runs.** The only output is the plan. Read the code the story
+  implicates, then write down what the implementer must do. No test runs, no draft tests, no trial
+  code, no scratch copy — not even one deleted afterward. The Red is a **prediction** made from
+  reading; witnessing it is the implementer's job.
+- **Uncertainty goes in the plan, not into an experiment.** A suspected bug, or a Red that may
+  already pass, is a one-line note on its cycle: the implementer has a procedure for both. Only a
+  question that blocks the plan itself and that reading cannot settle goes to `spike`, with the
+  human's approval.
+- **Earlier plans are not authority for procedure.** If one records a trial run or a scratch
+  implementation, do not follow it; this skill is the procedure.
 - **Pin the Red; leave Green latitude.** Each cycle specifies its **failing test precisely** — that
-  test *is* the spec. **Never pre-write the Green implementation in prose** (it pays twice and is a
-  lossy spec). Green gets a one-line intent; the implementer writes the code.
+  test *is* the spec. **Never pre-write the Green implementation, in prose or in code** (it pays
+  twice, and a Red pinned after seeing one solution leans toward it). Green gets a one-line intent;
+  the implementer writes the code.
 - **Refactor by reference.** Point at the relevant `guardrails.md` pattern/smell entry; do not
   restate it.
 - **Reference, never embed** — this is what keeps the plan thin.
@@ -51,10 +62,10 @@ into cycles (that reproduces the long-document problem).
 
 ### 3 — Annotate each cycle
 For every enumerated cycle, produce a thin entry:
-- **Red** — the exact failing test: name it, cite its `AC-*`/`LAW-*`, state what it asserts and at
-  which of the project's test layers (a property test, a snapshot test, an example test — per
-  `tech-design.md`). Pin it under the craft anchors of `story-format.md` §8 (defaults: *TDD by
-  Example*, *GOOS*) — the smallest test that fails for the right reason, named so it reads as the
+- **Red** — the exact failing test, described and not written: name it, cite its `AC-*`/`LAW-*`,
+  state what it asserts and at which of the project's test layers (a property test,
+  a snapshot test, an example test — per `tech-design.md`). Pin it under the craft anchors of
+  `story-format.md` §8 (defaults: *TDD by Example*, *GOOS*) — the smallest test that fails for the right reason, named so it reads as the
   spec; anchors shape the test's craft, the test-layers doc governs its placement. **For
   infra/tooling cycles, the "Red" is a failing gate** (build/script/linter-bite), not a test
   (`story-format.md` §5).
@@ -76,8 +87,10 @@ affirmation ("candidates: none" or entries appended to `guardrails.md`).
 
 ## Guardrails — what this skill never does
 
-- **Never pre-writes the Green implementation in prose** — the test is the spec; Green is the
-  implementer's.
+- **Never runs or writes code** — no tests, no probes, no scratch implementation, kept or
+  discarded. The plan is the only output.
+- **Never pre-writes the Green implementation, in prose or in code** — the test is the spec; Green
+  is the implementer's.
 - **Never re-embeds guardrail content** — it references `guardrails.md`.
 - **Never plans an unsized/oversized story** — routes it back to `write-stories` first.
 - **Never skips the candidates gate** — it reminds the implementer at hand-off.
