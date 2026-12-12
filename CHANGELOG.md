@@ -8,7 +8,7 @@ level changes also get a record under `docs/decisions/`.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer,
 pre-1.0 (minor bumps may change the contract; the upgrader carries projects across).
 
-## [0.27.0] — 2026-12-12
+## [0.27.0] — 2026-12-12 · [#14](https://github.com/rob-rivera/agile-lifecycle/pull/14)
 
 Planning reads; it never runs. A planner on a running project had started building scratch
 implementations to check its pinned Reds, then deleting them: the Green was paid for twice, and
