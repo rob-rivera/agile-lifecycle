@@ -13,6 +13,9 @@ These are the plugin's invariants, restated as this project's law:
 
 - **Witnessed red.** No behavioral cycle counts without evidence the test failed first — for the
   right reason. A gate cycle's "red" is the failing gate.
+- **Already green → prove it by breaking the code.** A pinned test that passes before any change
+  counts only once a deliberate break in the production code makes it fail. The implementer breaks,
+  captures the failure, and restores; the verifier repeats it. A test no break can fail pins nothing.
 - **Green satisfies the pinned Red — no more.** Behavior no current test pins is a defect, not
   initiative: it ships untested and steals a later cycle's red.
 - **Implementer ≠ verifier.** Validation runs the levers; it never trusts a report.

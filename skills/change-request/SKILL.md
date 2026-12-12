@@ -64,7 +64,8 @@ registries need no new id family), add the ledger row (*in progress*), branch `s
 
 ### 2 — Implement (canonical RGR, execution calibrated)
 
-Per cycle, in order: witnessed Red → minimal Green → Refactor by reference. The delegation
+Per cycle, in order: witnessed Red → minimal Green → Refactor by reference. A pinned test that is
+already green is proven by a deliberate break, as in `implement-story` (steps 1–2). The delegation
 pattern applies:
 - **Inline** for low-context cycles — validation stays mechanical (the levers, which the
   executor cannot fool).

@@ -65,7 +65,9 @@ general-purpose sub-agent inheriting the session model). Seed it with: the cycle
 instruction to follow **canonical Red→Green→Refactor** and return a **structured report**:
 - `outcome` — first line: `green`, or `failed` / `blocked` / `lever-hang` / `mis-specified`.
 - `summary` — one line.
-- `red` — evidence the test/gate **failed first** (the failing output).
+- `red` — evidence the test/gate **failed first** (the failing output); or `already green`, with the
+  break that proved the test (`file:line`, what changed), the failure it caused, and confirmation
+  the code is restored.
 - `green` — evidence it now passes, **and the `LEVER test VERDICT=PASS` / `LEVER lint VERDICT=PASS`
   lines from `scripts/lever`** — not just the new test. ("Green" = both verdicts PASS; running one
   and eyeballing the other is not a pass, and the SubagentStop gate blocks a green claim the
@@ -83,6 +85,9 @@ behavior no current test pins is a defect, not initiative: it ships untested *an
 cycle's witnessed red (the guardrails doc's canonical-TDD rule: "Green satisfies the pinned Red — no
 more"). Say this in the seed explicitly. For a **behavioral** cycle, witnessed red is mandatory — you
 don't take the worker's word for it. For a **gate** cycle, the "red" is the failing gate.
+**A pinned test that is already green** is proven by breaking the code: the sub-agent makes the
+smallest production-code break that removes the pinned behavior, captures the failure, restores by
+hand, and reports `red: already green`. Say this in the seed too.
 If the project's implementer preloads a design skill (the optional UI-craft preload in
 `.claude/agents/implementer.md`), that pressure is **Green craft**: it shapes the UI code and copy
 written inside the pinned scope and never adds unpinned behavior — scope-check UI cycles' diffs
@@ -104,9 +109,16 @@ in `levers.json` at the repo root):
       cross-cycle creep) **and implements only what the pinned Red requires**. Behavior no test in
       *this* cycle pins is untested code or a stolen future red — reject it, even if it looks correct.
       Read the diff for logic the pinned Red does not exercise.
-- [ ] **Red was witnessed** — evidence present (behavioral lane). If a later cycle's Red cannot be made
+- [ ] **An `already green` red is re-proven by you** — before the lever runs above, repeat the
+      break yourself: break the production code, see the pinned test fail, undo exactly that edit by
+      hand (never `git checkout`/`restore`: the cycle is uncommitted), and confirm the diff matches
+      what it was before. Then run the levers on the restored code. If the test survives the break,
+      the cycle is mis-specified: route it back to planning.
+- [ ] **Red was witnessed** — evidence present (behavioral lane), by failing first or by the
+      break above. If a later cycle's Red cannot be made
       to fail because an earlier cycle already built its behavior, that earlier cycle over-reached —
-      flag it; don't paper over the missing red.
+      flag it, even when the break proves the test; behavior that predates the story is no one's
+      over-reach.
 - [ ] The cycle's test cites its `AC-*`/`LAW-*` (behavioral), or the correct gate fired (infra).
 
 The read is a spot-check on top; the tool runs are the gate.
@@ -163,7 +175,8 @@ slice, mark the slice complete in `docs/slice-plan.md`. Then burn the disposable
 
 - **Never runs cycles in parallel** — the dependency chain forbids it.
 - **Never accepts a self-report as validation** — it re-runs the levers itself.
-- **Never skips witnessed red** on a behavioral cycle — that's the canonical-TDD guarantee.
+- **Never skips witnessed red** on a behavioral cycle — that's the canonical-TDD guarantee. An
+  already-green test earns it by a deliberate break, done by the implementer and repeated here.
 - **Never lets a sub-agent build past its pinned Red** — minimal green. Over-building ships untested
   behavior and forfeits the next cycle's red; reject it in validation even when it "looks correct."
 - **Never absorbs full diffs** — stays lean; git holds the detail.

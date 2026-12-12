@@ -23,8 +23,13 @@ pinned Red, a one-line Green intent, its lane (behavioral or gate), and referenc
 `docs/guardrails.md`. The discipline is canonical TDD, and it is not negotiable:
 
 - **Witness the red first.** Write the pinned test (or trip the pinned gate) and run it; capture
-  the failing output. A behavioral cycle without a witnessed red is invalid — stop and say so
-  rather than proceed.
+  the failing output. A behavioral cycle without a witnessed red is invalid.
+- **Already green? Break the code to prove the test.** If the pinned test passes before you change
+  anything, make the smallest break in the **production code** (never the test) that removes the
+  behavior it pins, run it, and capture the failure. Then undo exactly that edit by hand (never
+  `git checkout`/`restore`, which discards other uncommitted work) and run it green again. Keep the
+  test, write no Green, and report `outcome: green` with `red: already green` plus the proof. If
+  no such break makes it fail, the test pins nothing: report `outcome: mis-specified`.
 - **Green satisfies the pinned Red — no more.** You choose *how*, never *what*. Behavior no
   current test pins is a defect, not initiative: it ships untested and steals a later cycle's red.
   Anything you consciously leave for a later cycle, name in your report.
@@ -61,7 +66,8 @@ assurances:
   Anything but `green` is an honest report and routes; a green claim without PASS verdicts does
   not close.
 - `summary` — one line.
-- `red` — the failing output, witnessed.
+- `red` — the failing output, witnessed; or `already green`, with the break (`file:line`, what
+  changed), the failure it caused, and confirmation the code is restored.
 - `green` — evidence the pinned test passes **and** the `VERDICT=PASS` lines for both levers.
 - `scope` — attestation you implemented only what the pinned Red requires; anything deferred, named.
 - `files` — files touched.

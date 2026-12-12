@@ -89,6 +89,7 @@ skill reads the project's authority docs live and never hardcodes their content.
   signals, design-contradiction gate first, human checkpoints for precedence/breakdown/splits.
 - **plan-cycles** — sized story → thin TDD cycle spine. Pins each cycle's Red (the failing test *is*
   the spec); Green stays the implementer's latitude; Refactor by reference into the guardrails doc.
+  Planning reads and never runs: no test runs, no trial code; doubts become notes on the cycle.
 - **implement-story** — the orchestrator: fresh sub-agent per behavioral cycle, sequential,
   mechanical independent validation, a git commit per validated cycle (durable resume), calibratable
   user checkpoints.
@@ -203,6 +204,9 @@ Conventions carried across projects:
   says on what) and `CAP` (still working at the ceiling) are different findings, and neither is
   a failed cycle: a lever that won't finish routes to the orchestrator as a `levers.json` fix,
   never into retries.
+- **Already-green tests are proven, not waved through.** When a pinned test passes before any
+  change, the implementer breaks the production code, captures the failure, and restores it; the
+  orchestrator repeats the break itself. A test no break can fail is mis-specified.
 - **Disposable plans.** The cycle breakdown is burned at story close; durable knowledge lives in
   the docs and the ledger, not in plans.
 - **The comment standard.** A comment says how to use a function (inputs, outputs, effects) or
