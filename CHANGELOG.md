@@ -8,6 +8,41 @@ level changes also get a record under `docs/decisions/`.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer,
 pre-1.0 (minor bumps may change the contract; the upgrader carries projects across).
 
+## [0.28.0] — 2026-12-27 · [#15](https://github.com/rob-rivera/agile-lifecycle/pull/15)
+
+A lane for render cost. A prototype session spent an afternoon making a 2D game cheaper to draw,
+one measured change at a time, and none of it had a home: `refactor-pass` is driven by smells,
+not measurements, and `fix-bug` owns only cost that has breached something. Design record:
+`docs/decisions/2026-12-27-optimize-2d-graphics.md`.
+
+### Added
+- **`optimize-2d-graphics` skill** — `refactor-pass`'s sibling for cost. Measure the frame and
+  attribute it by layer and by kind of cost; findings against the catalog; the human selects,
+  hearing what each move trades; baseline build, look references and behavior checks first;
+  then one named move at a time, its number predicted before and re-measured after, a commit
+  per move. Runs at any point in development: a `REF-nnnn` pass under a contract (beside
+  stories in flight, with a survey first when no target is named), or light without one. A
+  ratified but unmeasured budget is measured, never judged from a device the law does not name.
+  2D only; any engine, custom ones included.
+- **`references/2d-graphics-optimization.md`** — the 2D render-cost catalog: the five costs of a
+  frame and the probe that isolates each, cost smells, the moves and what each trades away,
+  measurement smells, per-engine notes. Never seeded at bootstrap; entries reach a project's
+  guardrails through the candidates gate.
+
+### Changed
+- `refactor-pass` and `fix-bug` route a cheaper-frame request with nothing breached to the new
+  skill. `fix-bug` still owns breached budgets and reported stutter, and takes its cures from
+  the catalog.
+- Ledger template: the `REF` family is shared by both passes.
+
+### Not included
+- **3D.** Lighting, shadows, materials and post-effects are not catalogued; the skill declines
+  a 3D scene.
+- **No new id family and no hook changes.** The pass is a `REF-nnnn` row and record.
+- **Narrowly tried.** The maintainer ran the skill on two Godot 4 projects, both under the
+  contract; the design record says what those passes showed. The contract-less path and every
+  other engine have not been run.
+
 ## [0.27.0] — 2026-12-12 · [#14](https://github.com/rob-rivera/agile-lifecycle/pull/14)
 
 Planning reads; it never runs. A planner on a running project had started building scratch

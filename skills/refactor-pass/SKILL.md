@@ -31,6 +31,8 @@ A request lands here only if it is **entropy, not symptom**:
 - **Observable symptom** (wrong output, crash, memory/latency/resource problem someone can
   measure) → **route to `fix-bug`** — a measurement is a reproduction, and defects keep a real
   Red. Do not start a pass to chase a symptom.
+- **A cheaper 2D frame wanted, nothing wrong and no budget breached** → route to
+  `optimize-2d-graphics` — the same green-to-green shape, driven by a measurement instead of a smell.
 - **New or changed behavior wanted** → route to `write-stories`.
 - **Structural dissatisfaction with no symptom** — "this module fights every change" → proceed.
 - Blurry middle → present both readings with a recommendation; **the user classifies.**

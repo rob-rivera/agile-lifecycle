@@ -10,6 +10,6 @@
 
 <!-- Statuses — STORY: drafted → planned → in progress → done.
      BUG: open / open (deferred) → fixed.
-     REF: in progress → closed.
+     REF: in progress → closed. (refactor-pass and optimize-2d-graphics share this family.)
      SPIKE: in progress → answered.
      PROTO: exploring → graduated | discarded. -->
