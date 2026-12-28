@@ -113,6 +113,8 @@ number that looks like evidence and isn't.
 | Easy Frame | The scene is measured at rest when the cost peaks elsewhere (a full tray at game start) | Measure the worst state the design allows, and say which state it was |
 | Desk Verdict | A conclusion about the target device drawn from the development machine | Ratios travel, milliseconds don't; name the machine, and call the target *unmeasured* until it is |
 | Partial Look Check | "No visible change" claimed from a few regions at one size | Compare at the sizes people actually see; say what was compared; diff still content only |
+| Undrawn Window | The probe stalls, or its frame count stops, when its window is covered or minimized: the operating system has stopped drawing it | Have the probe force its own frames (draw off screen, or draw on demand); a number must not depend on the window being in view |
+| Idle Chip | A cheaper build reads slower than predicted, because the lighter load let the graphics chip slow its clock | Load both builds until the chip is busy (more copies) and compare at equal load; the gap should close as the load rises |
 | Lost Probe | The script that produced the number was never kept | Probes are keepers — commit them; a number nobody can re-run is prose (*Unwitnessed Budget*) |
 
 ## Per-engine expression notes (selection guidance, not rules)

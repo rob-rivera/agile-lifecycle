@@ -8,6 +8,22 @@ level changes also get a record under `docs/decisions/`.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow SemVer,
 pre-1.0 (minor bumps may change the contract; the upgrader carries projects across).
 
+## [0.28.1] — 2026-12-27 · [#16](https://github.com/rob-rivera/agile-lifecycle/pull/16)
+
+Two measurement smells from the skill's first two runs, and a worked example on the wiki.
+
+### Added
+- **Undrawn Window** and **Idle Chip** in `references/2d-graphics-optimization.md`. A covered
+  window is not drawn on some systems, which stalls a probe that waits for frames; both runs
+  met it. A lightly loaded graphics chip slows its clock, so a cheaper build can read slower
+  than predicted; one run's first move fell short of its prediction this way until both builds
+  were measured under load.
+- **A worked example on the wiki**, linked from the README:
+  [Optimizing 2D rendering](https://github.com/rob-rivera/agile-lifecycle/wiki/Optimizing-2D-rendering).
+  It is the hand-run session the skill and catalog were written from: seven changes to one 2D
+  game, the figures after each, what each gave up, and the scripts that measured them. It lives
+  on the wiki so its clips add nothing to a clone of the plugin.
+
 ## [0.28.0] — 2026-12-27 · [#15](https://github.com/rob-rivera/agile-lifecycle/pull/15)
 
 A lane for render cost. A prototype session spent an afternoon making a 2D game cheaper to draw,

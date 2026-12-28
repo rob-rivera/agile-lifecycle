@@ -94,9 +94,9 @@ In both, the probes and the picture comparer were committed with the pass.
   if that becomes a way around `bootstrap-legacy`. This path has not been run.
 - **Other engines.** Both runs were Godot 4. The fallback for an engine with no counters has
   not been exercised.
-- **Catalog candidates the runs raised**, not yet added:
-  - *Measurement:* an operating system may not draw a covered window, which stalled one probe
-    until it forced its own frames. Both runs met this.
-  - *Measurement:* a lightly loaded graphics chip runs slower, so a cheaper build can read
-    worse than it is.
-  - *Cost:* an extra compositing layer can cost a full-screen pass whatever it draws.
+- **Catalog entries the runs raised.** Two measurement smells were added in v0.28.1:
+  *Undrawn Window* (an operating system may not draw a covered window, which stalled one probe
+  until it forced its own frames; both runs met this) and *Idle Chip* (a lightly loaded graphics
+  chip runs slower, so a cheaper build can read worse than it is). One cost smell is still a
+  candidate: an extra compositing layer can cost a full-screen pass whatever it draws. Reopen
+  when a second project measures it.
