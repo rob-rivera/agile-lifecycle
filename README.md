@@ -125,6 +125,8 @@ skill reads the project's authority docs live and never hardcodes their content.
   the record can be re-run. 2D only, on any engine, custom ones included; a 3D scene is declined
   because its costs are not catalogued. Breached budgets and reported stutter route to fix-bug;
   look or rule changes route to write-stories.
+  A worked example, with the figures after every step, is on the wiki:
+  [Optimizing 2D rendering](https://github.com/rob-rivera/agile-lifecycle/wiki/Optimizing-2D-rendering).
 
 ### Around the work
 
