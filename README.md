@@ -112,6 +112,19 @@ skill reads the project's authority docs live and never hardcodes their content.
   small named moves, levers green after each, per-move commits → `REF-nnnn` pass record with
   dispositions. Explicitly green-to-green (the suite's one deliberate exception to RGR). Symptoms
   route to fix-bug; contract/behavior changes route to write-stories.
+- **optimize-2d-graphics** — render-cost paydown for one named 2D scene or screen, refactor-pass's
+  sibling: measure the frame and attribute it by layer and by kind of cost (script, submission,
+  geometry, fill, memory) → assess against the render-cost catalog → human selects findings,
+  each explained with what it trades → baseline build, look references and behavior checks
+  first → one named move at a time, its number predicted before and re-measured after, the
+  picture compared, per-move commits. The picture and the rules hold; only the cost moves.
+  Runs at any point in development: under a contract it is a `REF-nnnn` row and record beside
+  whatever stories are in flight, with a survey first when nobody knows which screen to target;
+  without a contract (a prototype included) it runs light. A ratified but unmeasured budget is
+  measured, never judged from the wrong device. The probes stay in the repo, so every number in
+  the record can be re-run. 2D only, on any engine, custom ones included; a 3D scene is declined
+  because its costs are not catalogued. Breached budgets and reported stutter route to fix-bug;
+  look or rule changes route to write-stories.
 
 ### Around the work
 
@@ -170,9 +183,13 @@ The check patches the steering, not the code: comments written before the standa
 swept, and the report says so — a `refactor-pass` over the affected area is the cleanup lane.
 
 `bootstrap-project` creates all of the above in a greenfield project. Plugin references
-(`references/code-smells.md`, `references/patterns.md`, `references/sensibilities.md`) are
-plugin knowledge, not project artifacts — the ladder to the giants' shoulders (Fowler/Beck,
-Meszaros, GoF/Kerievsky, and the sensibility roster's corpus anchors).
+(`references/code-smells.md`, `references/patterns.md`, `references/sensibilities.md`,
+`references/2d-graphics-optimization.md`) are plugin knowledge, not project artifacts — the ladder
+to the giants' shoulders (Fowler/Beck, Meszaros, GoF/Kerievsky, the sensibility roster's corpus
+anchors, and for 2D render cost Akenine-Möller et al. and Nystrom). The render-cost catalog is the
+one reference bootstrap never seeds: `optimize-2d-graphics` reads it, and its entries reach a
+project's guardrails only through the candidates gate, once a pass has earned them with a
+number.
 
 **Resource budgets are first-class.** A system's production numbers — memory ceilings, latency
 bounds, throughput floors — are ratified as resource `LAW-*`s, enforced by the `bench` lever

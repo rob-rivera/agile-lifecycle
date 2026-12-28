@@ -27,7 +27,10 @@ not a symptom).
 
 **Resource and performance symptoms are bugs.** Excess memory, latency, throughput collapse — a
 measurable symptom takes this path, not a refactor pass: **a measurement is a reproduction**, and the
-fix keeps a real Red (a failing measurement gate).
+fix keeps a real Red (a failing measurement gate). Headroom is not a symptom: a 2D frame someone wants
+cheaper, with no bound breached and nothing misbehaving, is `optimize-2d-graphics`'s — though a
+render-cost bug fixed here still takes its cure from that skill's catalog
+(`references/2d-graphics-optimization.md`).
 
 ## Authority (read first)
 
